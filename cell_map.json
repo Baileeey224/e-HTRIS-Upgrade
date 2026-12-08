@@ -1,0 +1,143 @@
+{
+    "project_info": {
+        "experiment_name": "SYSTEM!E2",
+        "operator_name": "SYSTEM!E3",
+        "project_name": "SYSTEM!E4",
+        "ambient": "SYSTEM!E5",
+        "experiment_length": "SYSTEM!E6",
+        "time_step": "SYSTEM!E7"
+    },
+    "safety": {
+        "max_he_temp": "SYSTEM!E10",
+        "shut_down_temp": "SYSTEM!E11",
+        "min_tc_reading": "SYSTEM!E12",
+        "max_tc_reading": "SYSTEM!E13"
+    },
+    "calibration": {
+        "panels": "SYSTEM!E8",
+        "motor": "SYSTEM!G8"
+    },
+    "rc_control": {
+        "sheet": "SYSTEM",
+        "first_row": 18,
+        "columns": [
+            "C",
+            "D",
+            "E",
+            "G",
+            "H"
+        ]
+    },
+    "rc_control_method": {
+        "sheet": "SYSTEM",
+        "first_row": 27,
+        "columns": [
+            "C",
+            "E",
+            "G"
+        ]
+    },
+    "PIDs": {
+        "sheet": "PID",
+        "first_row": 3,
+        "columns": {
+            "Kp": "C",
+            "Ki": "D",
+            "Kd": "E"
+        }
+    },
+    "panel_config": {
+        "sheet": "SYSTEM",
+        "slots": 5,
+        "first_cells": [
+            "L3",
+            "L8",
+            "L13",
+            "P3",
+            "P8",
+            "P13"
+        ]
+    },
+    "motion_control": {
+        "Trigger": "SYSTEM!K20",
+        "Device": "SYSTEM!K21",
+        "Value": "SYSTEM!K22",
+        "Profile": "SYSTEM!P20",
+        "Control Var": "SYSTEM!P21",
+        "Stop Position": "SYSTEM!P22"
+    },
+    "HEs": [
+        {
+            "sheet": "SYSTEM",
+            "first_row": 37,
+            "columns": {
+                "Name": "A",
+                "Status": "B",
+                "Log": "C",
+                "Max Temp": "D",
+                "Position": "E"
+            }
+        },
+        {
+            "sheet": "SPEC SHEET",
+            "first_row": 3,
+            "columns": {
+                "Spec": "B"
+            }
+        }
+    ],
+    "TCs": [
+        {
+            "sheet": "SYSTEM",
+            "first_row": 37,
+            "columns": {
+                "Name": "F",
+                "Status": "G",
+                "Log": "H",
+                "Max Temp": "I",
+                "Position": "J"
+            }
+        },
+        {
+            "sheet": "SPEC SHEET",
+            "first_row": 3,
+            "columns": {
+                "Spec": "F"
+            }
+        }
+    ],
+    "VIs": [
+        {
+            "sheet": "SYSTEM",
+            "first_row": 37,
+            "columns": {
+                "Name": "K",
+                "Status": "L",
+                "Log": "M",
+                "Calibration Factor": "O",
+                "Sensitivity": "P",
+                "Position": "Q"
+            }
+        },
+        {
+            "sheet": "SPEC SHEET",
+            "first_row": 3,
+            "columns": {
+                "Spec": "J"
+            }
+        }
+    ],
+    "profiles": {
+        "sheet": "PROFILES",
+        "name_row": 6,
+        "first_data_row": 8,
+        "first_column": "A"
+    },
+    "data_sheets": {
+        "name": "DATA",
+        "title_row": 1,
+        "group_row": 2,
+        "channel_row": 3,
+        "first_data_row": 4
+    }
+}

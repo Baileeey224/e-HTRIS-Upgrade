@@ -1,0 +1,59 @@
+{
+    "communication": {
+        "arduino_port": "COM8",
+        "brainchild_port": "COM3"
+    },
+    "slave_addresses": {
+        "panels": 1,
+        "tc_bank_1": 2,
+        "tc_bank_2": 3,
+        "voltage_inputs": 4,
+        "current_outputs": 5
+    },
+    "heater_output": {
+        "min_mA": 4.0,
+        "max_mA": 20.0
+    },
+    "control": {
+        "threshold": 30.0,
+        "method": "PID",
+        "loop_period_s": 0.5,
+        "safety_buffer": 0.95
+    },
+    "linear_motion": {
+        "track_length_mm": 1350.0,
+        "steps_per_mm": null,
+        "max_speed_mm_s": 11.667,
+        "min_specimen_gap_mm": null,
+        "pulses_per_rev": 3200,
+        "lead_mm": 10.0,
+        "acceleration_steps_s2": 8000,
+        "default_speed_mm_s": 2.0,
+        "forward_direction": 1,
+        "retract_position_mm": 0.0,
+        "retract_speed_mm_s": 20.0,
+        "standoff_at_track_end_mm": null
+    },
+    "calibration": {
+        "panels": "",
+        "motor": "",
+        "run_tests": {},
+        "heating_rates": {}
+    },
+    "program": {
+        "last_project": "C:/University/2026/Semester 2/Scripsie/Code/v_0_1_6_HTRIS Source Code/HTRIS Control Sheet - Copy.xlsx",
+        "log_folder": "",
+        "simulate": false
+    },
+    "run_test": {
+        "duration_s": 120,
+        "time_step_s": 5
+    },
+    "rate_check": {
+        "enabled": false,
+        "margin": 0.2,
+        "window_s": 10.0,
+        "hold_s": 3.0,
+        "prompt_s": 10
+    }
+}
