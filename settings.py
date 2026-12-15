@@ -31,6 +31,7 @@ DEFAULT_SETTINGS = {
         "method": "PID",                # "PID", "Threshold" or per channel {"RC01": "PID", ...}
         "loop_period_s": 0.5,
         "safety_buffer": 0.95,          # heaters cut at this fraction of the shut down temperature
+        "safety_on_average": False,     # override: check the relay channel averages, switched off on close
     },
     "run_test": {"duration_s": 120, "time_step_s": 5},
     "rate_check": {

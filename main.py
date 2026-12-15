@@ -836,7 +836,7 @@ class LiveTraceDialog(QDialog):
         self.ax_temp.set_xlabel("Experiment time (min)")
         self.ax_temp.set_ylabel("Temperature (°C)")
         self.ax_temp.grid(True, alpha=0.3)
-        self.ax_temp.legend(fontsize=8, loc="upper left")
+        self.ax_temp.legend(fontsize=8, loc="lower right")
 
         if self.motion:
             self.ax_pos = self.figure.add_subplot(212)
@@ -853,7 +853,7 @@ class LiveTraceDialog(QDialog):
             self.ax_pos.set_xlabel("Experiment time (min)")
             self.ax_pos.set_ylabel("Position from home (mm)")
             self.ax_pos.grid(True, alpha=0.3)
-            self.ax_pos.legend(fontsize=8, loc="upper left")
+            self.ax_pos.legend(fontsize=8, loc="lower right")
 
         self.canvas = FigureCanvas(self.figure)
         layout = QVBoxLayout(self)
@@ -926,6 +926,7 @@ class MainWindow(QMainWindow):
         self.rate_action.setChecked(self.app_settings["rate_check"]["enabled"])
         self.rate_action.toggled.connect(self.set_rate_check)
         settings_menu.addAction(self.rate_action)
+        self.app_settings["control"]["safety_on_average"] = False
 
         tools_menu = self.menuBar().addMenu("Tools")
         tools_menu.addAction("Measure...").triggered.connect(self.measure)
@@ -933,7 +934,7 @@ class MainWindow(QMainWindow):
         help_menu = self.menuBar().addMenu("Help")
         help_menu.addAction("User manual").setEnabled(False)
         help_menu.addAction("About...").triggered.connect(
-            lambda: notify("About", "H-TRIS control software v0.1.6", self))
+            lambda: notify("About", "H-TRIS control software v0.1.9", self))
 
         # ---- START SCREEN ------------------------------------------------------------------------
         self.main_layout = QVBoxLayout()
@@ -1760,6 +1761,11 @@ class MainWindow(QMainWindow):
             self.experiment_worker.wait(10000)
         if self.carriage is not None:
             self.carriage.close()
+        if self.app_settings["control"]["safety_on_average"]:
+            notify("Safety override", "The safety cut-off was set to the channel averages. It has been switched "
+                                      "back to every single panel for the next start.", self)
+            self.app_settings["control"]["safety_on_average"] = False
+            settings.save_settings(self.app_settings)
         event.accept()
 
 

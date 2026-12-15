@@ -12,7 +12,7 @@
     },
     "heater_output": {
         "min_mA": 4.0,
-        "max_mA": 20.0
+        "max_mA": 16.0
     },
     "control": {
         "threshold": 30.0,

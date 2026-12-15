@@ -1,4 +1,4 @@
-H-TRIS control software v0.1.8
+H-TRIS control software v0.1.9
 
 Requirements
   Windows with Microsoft Excel (desktop)

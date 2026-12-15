@@ -60,6 +60,7 @@ FIELDS = {
     ("control", "threshold"): ("Threshold band", "float", "°C", "Band used by the Threshold method.", (0.0, 1000.0)),
     ("control", "loop_period_s"): ("Loop period", "float", "s", "Time between control updates.", (0.05, 60.0)),
     ("control", "safety_buffer"): ("Safety buffer", "float", "", "Heaters are cut at this fraction of the shut down temperature.", (0.0, 1.0)),
+    ("control", "safety_on_average"): ("Safety cut-off on channel average (override)", "bool", "", "Checks the panel average of each relay channel instead of every panel. Switched off when the program closes.", None),
 
     ("rate_check", "enabled"): ("Check heating rate", "bool", "", "Same as Settings > Heating rate check.", None),
     ("rate_check", "margin"): ("Margin", "float", "", "Alarm above the calibrated rate x (1 + margin). 0.2 = 20 %.", (0.0, 10.0)),
@@ -618,6 +619,23 @@ class SettingsDialog(QDialog):
 
         self.load(app_settings)
         self.cell_map.set(cell_map)
+        self.fields[("control", "safety_on_average")].widget.toggled.connect(self.warn_average)
+
+    def warn_average(self, checked):
+        if not checked:
+            return
+        reply = QMessageBox.warning(
+            self, "Safety override",
+            "The safety cut-off will check the average temperature of each relay channel instead of every "
+            "single panel.\n\nThis may lead to damage of the equipment: a single panel may exceed the maximum "
+            "temperature if another panel in its group is significantly cooler.\n\n"
+            "The override is switched off when the program is closed.\n\nSwitch the override on?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
+        if reply != QMessageBox.StandardButton.Yes:
+            box = self.fields[("control", "safety_on_average")].widget
+            box.blockSignals(True)
+            box.setChecked(False)
+            box.blockSignals(False)
 
     def section_box(self, section, values):
         group = QGroupBox(SECTION_TITLES.get(section, pretty(section)))
@@ -675,7 +693,11 @@ class SettingsDialog(QDialog):
         except Exception as error:
             QMessageBox.warning(self, "Import Error", f"Could not read the settings file:\n\n{error}")
             return
+        box = self.fields[("control", "safety_on_average")].widget
+        data["control"]["safety_on_average"] = box.isChecked()      # an import never switches the override on
+        box.blockSignals(True)
         self.load(data)
+        box.blockSignals(False)
         QMessageBox.information(self, "Import", f"Loaded {Path(path).name}. Check the values, then Save to apply them.")
 
     def export_file(self):
@@ -705,7 +727,10 @@ class SettingsDialog(QDialog):
         data = copy.deepcopy(settings.DEFAULT_SETTINGS)
         data["calibration"] = current["calibration"]
         data["program"]["last_project"] = current["program"]["last_project"]
+        box = self.fields[("control", "safety_on_average")].widget
+        box.blockSignals(True)
         self.load(data)
+        box.blockSignals(False)
 
     def accept(self):
         data, errors = self.collect()

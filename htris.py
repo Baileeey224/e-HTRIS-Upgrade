@@ -299,12 +299,21 @@ def data_row(project, step, elapsed, relay_avgs, readings, current_list, carriag
 # =======================================================================================================
 # SAFETY AND CHECKS =====================================================================================
 # =======================================================================================================
+def safety_temps(project, app_settings, relays, readings):
+    # Panel temperatures, or the panel average of each relay channel when the override is on
+    if app_settings["control"]["safety_on_average"]:
+        groups = [[readings[project.HEs["Name"][i]] for i in panels_of(project, [rc])] for rc in relays]
+        return [float(np.mean(group)) for group in groups if group]
+    return [readings[project.HEs["Name"][i]] for i in panels_of(project, relays)]
+
 def safe(project, app_settings, panel_temps, shut_down=False):
     # Returns (shut down, message)
     limit = app_settings["control"]["safety_buffer"] * safety(project, "shut_down_temp")
     if shut_down:
         limit -= SAFETY_RESET
     if len(panel_temps) > 0 and max(panel_temps) >= limit:
+        if app_settings["control"]["safety_on_average"]:
+            return True, f"Max channel average temperature exceeded! Max channel average: {max(panel_temps):.1f} °C."
         return True, f"Max heater temperature exceeded! Max heater temp: {max(panel_temps):.1f} °C."
     return False, ""
 
@@ -548,7 +557,8 @@ def run_test(project, port, app_settings, target_temp, progress_cb=None, stop_ev
                 if progress_cb is not None:
                     progress_cb(round(elapsed, 2), round(avg_temp, 2))
 
-            if safe(project, app_settings, panel_temps)[0]:
+            checked = [avg_temp] if app_settings["control"]["safety_on_average"] else panel_temps
+            if safe(project, app_settings, checked)[0]:
                 return (False, time_data, temp_data, "Safety shutdown triggered during test run.", {})
 
             for rc in relays:
@@ -767,7 +777,7 @@ def run_experiment(project, port, app_settings, cell_map, carriage=None, sheet_n
                     current_list = [low] * RELAYS
 
             # Safety check
-            panel_temps = [readings[project.HEs["Name"][i]] for i in panels_of(project, relays)]
+            panel_temps = safety_temps(project, app_settings, relays, readings)
             unsafe, message = safe(project, app_settings, panel_temps, shut_down)
             if unsafe:
                 current_list = [low] * RELAYS
